@@ -57,13 +57,13 @@
   {
     "no_id": "ELAN-2026-06",
     "type": "certificat",
-    "nom": "Madame GATEKE Lyse Erica",
+    "nom": "Madame GATEKA Lyse Erica",
     "formation": "Enregistrement des Opérations Comptables, Production et Analyse des Etats Financiers",
     "date_debut": "01 Décembre 2026",
     "date_fin": "04 Décembre 2026",
     "date_generation": "04 Décembre 2026",
     "statut": "Valide",
-    "hash": "ea66f15bcad6125c99b167f8932b6c00a2566b635d4dd52ef6b2578b0da76e81"
+    "hash": "a167ea2b45dcef05c6ec9f82270a5204b13cd36fe7a143fc207bfa951b816256"
   },
   {
     "no_id": "ELAN-2026-07",
@@ -86,5 +86,16 @@
     "date_generation": "04 Décembre 2026",
     "statut": "Valide",
     "hash": "17b18a1ad81eca46a3b0f390dbc444450c09b23a4596625f38952606f5be1652"
+  },
+  {
+    "no_id": "ELAN-2026-09",
+    "type": "certificat",
+    "nom": "Monsieur NDIKURIYO Vincent",
+    "formation": "Enregistrement des Opérations Comptables, Production et Analyse des Etats Financiers",
+    "date_debut": "01 Décembre 2026",
+    "date_fin": "04 Décembre 2026",
+    "date_generation": "04 Décembre 2026",
+    "statut": "Valide",
+    "hash": "703266142d357647d64dac3a800da887ca1627371c78e362ba6eac71017ce433"
   }
 ]
