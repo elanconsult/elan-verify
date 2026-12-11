@@ -141,7 +141,7 @@
           resultat.appendChild(carte);
           return;
         }
-        // COORDONNÉ : LETTRES SEULEMENT, vérification = Emetteur + Date_lettre
+        // LETTRES SEULEMENT : Emetteur + Date_lettre pour vérifier
         const emetteurSaisi = noIdRaw.trim().toLowerCase();
         const dateSaisie = document.getElementById("hash").value.trim();
         const lettre = lettres.find(item => {
@@ -157,10 +157,10 @@
         titre.textContent = "LETTRE AUTHENTIQUE - ELAN CONSULT";
         carte.appendChild(titre);
         const details = document.createElement("p");
-        // COORDONNÉ : Après Emetteur, que les clients. Rien d'autre.
+        // BOSS : Après Emetteur, on ne montre que les clients. Le reste est supprimé.
         ajouterChamp(details, "Emetteur", lettre.emetteur);
         carte.appendChild(details);
-        // COORDONNÉ : lit lettre.clients du registre, rien en dur
+        // CLIENTS SAISIS PAR BOSS : ce que tu mets dans la case clients
         if (lettre.clients && String(lettre.clients).trim() !== "") {
           const blocClients = document.createElement("div");
           blocClients.className = "clients";
