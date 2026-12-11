@@ -1,7 +1,7 @@
 {
   "emetteur": "Cabinet ELAN CONSULT",
   "version": 1,
-  "mis_a_jour": "2026-12-11 18:27:50",
+  "mis_a_jour": "2026-12-11 19:47:27",
   "lettres": {
     "05ec8c80-0327-46c5-b3ac-ca988b6eb5a1": {
       "hash": "c060a79dbdc8541a42e8cb8b01541726292d609259215a914c9605b07a562abd",
@@ -10,6 +10,15 @@
       "destinataire": "À la Direction Générale de ... à Bujumbura",
       "signataire": "Dr Antoine Niyungeko",
       "emise_le": "2026-12-11 18:27:50",
+      "statut": "valide"
+    },
+    "41e6352c-61ac-4f7e-a8f5-e254cbed711b": {
+      "hash": "2d52eef8256fb66a6700a6be2ab4783633ba8b548b8eb4fc6ffd3b80d974f972",
+      "date_lettre": "2026-12-11",
+      "objet": "Appel à une formation",
+      "destinataire": "À la Direction Générale de ... à Bujumbura",
+      "signataire": "Dr Antoine Niyungeko",
+      "emise_le": "2026-12-11 19:47:27",
       "statut": "valide"
     }
   }
