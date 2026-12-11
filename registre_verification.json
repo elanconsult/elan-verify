@@ -1,24 +1,26 @@
 {
   "emetteur": "Cabinet ELAN CONSULT",
   "version": 1,
-  "mis_a_jour": "2026-12-11 19:47:27",
+  "mis_a_jour": "2026-12-11 20:45:33",
   "lettres": {
-    "05ec8c80-0327-46c5-b3ac-ca988b6eb5a1": {
-      "hash": "c060a79dbdc8541a42e8cb8b01541726292d609259215a914c9605b07a562abd",
+    "b21cfe3b-384d-4f46-bd87-04652c1db591": {
+      "hash": "47346682e0327e1089553ccba832db1cc0cf009ed18e14729aefdadaa2517260",
       "date_lettre": "2026-12-11",
-      "objet": "Invitation à la formation",
+      "objet": "Appel formation",
       "destinataire": "À la Direction Générale de ... à Bujumbura",
       "signataire": "Dr Antoine Niyungeko",
-      "emise_le": "2026-12-11 18:27:50",
+      "clients": "OBR, IBB",
+      "emise_le": "2026-12-11 20:10:44",
       "statut": "valide"
     },
-    "41e6352c-61ac-4f7e-a8f5-e254cbed711b": {
-      "hash": "2d52eef8256fb66a6700a6be2ab4783633ba8b548b8eb4fc6ffd3b80d974f972",
+    "bdbbe598-cce8-4090-834c-653be1377368": {
+      "hash": "dbf6bfba6fe0da243c04d7e41f37b24ef1bb55cbdf0b4157c5738a895681c7ff",
       "date_lettre": "2026-12-11",
-      "objet": "Appel à une formation",
-      "destinataire": "À la Direction Générale de ... à Bujumbura",
+      "objet": "",
+      "destinataire": "À Monsieur le ... de ... à Bujumbura",
       "signataire": "Dr Antoine Niyungeko",
-      "emise_le": "2026-12-11 19:47:27",
+      "clients": "OBR, GPSB, SOSUMO, SAVONOR, OTB, BGF, BANCOBU, CRDB, BCB, IBB, SOCABU, BICOR, CAMEBU, FLM, INSS, ONPR, SOCAR, CECADM,SOCAR",
+      "emise_le": "2026-12-11 20:45:33",
       "statut": "valide"
     }
   }
