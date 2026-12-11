@@ -141,7 +141,7 @@
           resultat.appendChild(carte);
           return;
         }
-        // LETTRES SEULEMENT : Emetteur + Date_lettre pour vérifier
+        // LETTRES SEULEMENT : Emetteur + Date_lettre
         const emetteurSaisi = noIdRaw.trim().toLowerCase();
         const dateSaisie = document.getElementById("hash").value.trim();
         const lettre = lettres.find(item => {
@@ -157,10 +157,17 @@
         titre.textContent = "LETTRE AUTHENTIQUE - ELAN CONSULT";
         carte.appendChild(titre);
         const details = document.createElement("p");
-        // BOSS : Après Emetteur, on ne montre que les clients. Le reste est supprimé.
         ajouterChamp(details, "Emetteur", lettre.emetteur);
+        ajouterChamp(details, "Date lettre", lettre.date_lettre || lettre.date);
+        ajouterChamp(details, "Objet", lettre.objet);
+        ajouterChamp(details, "Destinataire", lettre.destinataire);
+        ajouterChamp(details, "Signataire", lettre.signataire);
+        ajouterChamp(details, "Statut", lettre.statut);
+        ajouterChamp(details, "UUID", lettre.id || lettre.uuid);
+        ajouterChamp(details, "Hash", lettre.hash || lettre.hash_complet);
+        ajouterChamp(details, "Nos services", lettre.services);
         carte.appendChild(details);
-        // CLIENTS SAISIS PAR BOSS : ce que tu mets dans la case clients
+        // CLIENTS SAISIS PAR BOSS : s'affiche automatiquement, selon ce que tu as saisi dans l'appli
         if (lettre.clients && String(lettre.clients).trim() !== "") {
           const blocClients = document.createElement("div");
           blocClients.className = "clients";
