@@ -112,7 +112,6 @@
     ✅ 100% Vérifié &nbsp; | &nbsp; 🔒 Sécurisé &nbsp; | &nbsp; ⚡ Rapide en 2 sec
   </div>
 
-  <!-- CHANGÉ POUR LETTRES : Case 1 = No ID ou Emetteur, Case 2 = Hash ou Date lettre -->
   <input id="no_id" placeholder="No ID ou Emetteur" autocomplete="off">
   <input id="hash" placeholder="Hash ou Date lettre (AAAA-MM-JJ)" autocomplete="off">
   <button type="button" onclick="verifier()">Vérifier</button>
@@ -157,20 +156,18 @@
       return normaliser(await reponse.json());
     }
 
-    // NOUVEAU - QUE POUR LETTRES : garde l'emetteur global du registre
+    // QUE POUR LETTRES : charge le registre lettres et garde l'emetteur global
     async function chargerLettres() {
       const reponse = await fetch(`${FICHIER_LETTRES}?v=${Date.now()}`, { cache: "no-store" });
       if (!reponse.ok) return [];
       const data = await reponse.json();
       const emetteurGlobal = data.emetteur || "";
-      // data.lettres est un objet { uuid: {...} }
       let liste = [];
       if (data.lettres && typeof data.lettres === "object" && !Array.isArray(data.lettres)) {
         liste = Object.values(data.lettres);
       } else {
         liste = normaliser(data);
       }
-      // Injecte l'emetteur dans chaque lettre si absent, pour que la vérif Emetteur + Date marche
       return liste.map(l => ({ ...l, emetteur: l.emetteur || emetteurGlobal }));
     }
 
@@ -227,7 +224,7 @@
           chargerLettres()
         ]);
 
-        // ===== MEMBRES (inchangé) =====
+        // ===== MEMBRES (inchangé - je ne touche pas) =====
         const membre = noId ? membres.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (membre) {
@@ -276,7 +273,7 @@
           return;
         }
 
-        // ===== CERTIFICATS (inchangé) =====
+        // ===== CERTIFICATS (inchangé - je ne touche pas) =====
         const certificat = noId ? preuves.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (certificat) {
@@ -314,10 +311,9 @@
           return;
         }
 
-        // ===== LETTRES : CHANGÉ - Emetteur + Date_lettre seulement =====
-        // Case 1 = Emetteur, Case 2 = Date_lettre
+        // ===== LETTRES SEULEMENT : Emetteur + Date_lettre =====
         const emetteurSaisi = noIdRaw.trim().toLowerCase();
-        const dateSaisie = document.getElementById("hash").value.trim(); // 2e case = date
+        const dateSaisie = document.getElementById("hash").value.trim();
 
         const lettre = lettres.find(item => {
           const em = String(item.emetteur || "").trim().toLowerCase();
@@ -340,7 +336,6 @@
         carte.appendChild(titre);
 
         const details = document.createElement("p");
-        // Bloc ensemble : Hash + UUID + Services viennent avec
         ajouterChamp(details, "Emetteur", lettre.emetteur);
         ajouterChamp(details, "Date lettre", lettre.date_lettre || lettre.date);
         ajouterChamp(details, "Objet", lettre.objet);
@@ -366,7 +361,7 @@
       const parametres = new URLSearchParams(window.location.search);
       const noId = parametres.get("no_id") || parametres.get("uuid");
       const hash = parametres.get("hash");
-      // NOUVEAU - QUE POUR LETTRES : QR lettres = ?emetteur=...&date_lettre=...
+      // QUE POUR LETTRES : QR lettres = ?emetteur=...&date_lettre=...
       const emetteurQR = parametres.get("emetteur");
       const dateQR = parametres.get("date_lettre") || parametres.get("date");
 
