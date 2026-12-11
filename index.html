@@ -187,23 +187,16 @@
         .toUpperCase();
     }
 
-    function obtenirUuidLettre(item) {
-      return String(item.uuid || item.no_id || item.id || "")
-        .trim()
-        .toLowerCase();
-    }
-
     async function verifier() {
       const noIdRaw = document.getElementById("no_id").value.trim();
       const noId = noIdRaw.toUpperCase();
-      const uuidSaisi = noIdRaw.toLowerCase();
       const hash = document.getElementById("hash").value.trim().toLowerCase();
       const resultat = document.getElementById("resultat");
 
       resultat.replaceChildren();
 
-      if (!noIdRaw || !hash) {
-        resultat.textContent = "Veuillez saisir le No ID / UUID et le hash.";
+      if (!hash) {
+        resultat.textContent = "Veuillez saisir le hash.";
         return;
       }
 
@@ -216,7 +209,8 @@
           chargerFichier(FICHIER_LETTRES, true)
         ]);
 
-        const membre = membres.find(item => obtenirIdentifiant(item) === noId);
+        // ===== MEMBRES (inchangé) =====
+        const membre = noId ? membres.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (membre) {
           const hashEnregistre = String(
@@ -264,7 +258,8 @@
           return;
         }
 
-        const certificat = preuves.find(item => obtenirIdentifiant(item) === noId);
+        // ===== CERTIFICATS (inchangé) =====
+        const certificat = noId ? preuves.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (certificat) {
           const hashEnregistre = String(
@@ -301,19 +296,13 @@
           return;
         }
 
-        const lettreParUuid = lettres.find(item => obtenirUuidLettre(item) === uuidSaisi);
+        // ===== LETTRES : seul le hash compte =====
+        const lettre = lettres.find(item =>
+          String(item.hash_complet || item.hash || "").trim().toLowerCase() === hash
+        );
 
-        if (!lettreParUuid) {
+        if (!lettre) {
           afficherErreur("Lettre non trouvée");
-          return;
-        }
-
-        const hashEnregistreLettre = String(
-          lettreParUuid.hash_complet || lettreParUuid.hash || ""
-        ).trim().toLowerCase();
-
-        if (!hashEnregistreLettre || hashEnregistreLettre !== hash) {
-          afficherErreur("Hash invalide.");
           return;
         }
 
@@ -323,16 +312,12 @@
         carte.className = "ok";
 
         const titre = document.createElement("strong");
-        titre.textContent = "Lettre authentique";
+        titre.textContent = "Lettre valide";
         carte.appendChild(titre);
 
         const details = document.createElement("p");
-        ajouterChamp(details, "Entreprise", lettreParUuid.entreprise);
-        ajouterChamp(details, "Objet", lettreParUuid.objet);
-        ajouterChamp(details, "Date", lettreParUuid.date);
-        ajouterChamp(details, "Format", lettreParUuid.format);
-        ajouterChamp(details, "UUID", lettreParUuid.uuid || lettreParUuid.no_id || lettreParUuid.id);
-        ajouterChamp(details, "Exportée le", lettreParUuid.exporte_le);
+        ajouterChamp(details, "Objet", lettre.objet);
+        ajouterChamp(details, "Date", lettre.date);
 
         carte.appendChild(details);
         resultat.appendChild(carte);
@@ -350,8 +335,11 @@
       const noId = parametres.get("no_id") || parametres.get("uuid");
       const hash = parametres.get("hash");
 
-      if (noId && hash) {
-        document.getElementById("no_id").value = noId;
+      // Un UUID dans le lien = QR d'une lettre : seul le hash est rempli
+      const estLettre = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(noId || "");
+
+      if (hash) {
+        document.getElementById("no_id").value = estLettre ? "" : (noId || "");
         document.getElementById("hash").value = hash;
         verifier();
       }
