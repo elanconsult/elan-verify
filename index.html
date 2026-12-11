@@ -112,22 +112,24 @@
     ✅ 100% Vérifié &nbsp; | &nbsp; 🔒 Sécurisé &nbsp; | &nbsp; ⚡ Rapide en 2 sec
   </div>
 
-  <input id="no_id" placeholder="No ID" autocomplete="off">
+  <input id="no_id" placeholder="No ID ou UUID" autocomplete="off">
   <input id="hash" placeholder="Hash" autocomplete="off">
   <button type="button" onclick="verifier()">Vérifier</button>
 
   <div id="resultat" aria-live="polite"></div>
 
   <script>
+    const FICHIER_LETTRES = "historique_lettres.json";
+
     function normaliser(data) {
       if (Array.isArray(data)) return data;
       if (!data || typeof data !== "object") return [];
 
-      for (const cle of ["membres", "preuves", "certificats"]) {
+      for (const cle of ["membres", "preuves", "certificats", "lettres", "historique"]) {
         if (Array.isArray(data[cle])) return data[cle];
       }
 
-      if (data.no_id || data.id || data.hash || data.hash_complet) {
+      if (data.no_id || data.id || data.uuid || data.hash || data.hash_complet) {
         return [data];
       }
 
@@ -139,12 +141,15 @@
       return [];
     }
 
-    async function chargerFichier(nom) {
+    async function chargerFichier(nom, optionnel = false) {
       const reponse = await fetch(`${nom}?v=${Date.now()}`, {
         cache: "no-store"
       });
 
       if (!reponse.ok) {
+        if (optionnel && reponse.status === 404) {
+          return [];
+        }
         throw new Error(`Impossible de charger ${nom}`);
       }
 
@@ -176,29 +181,42 @@
       parent.appendChild(document.createElement("br"));
     }
 
+    function obtenirIdentifiant(item) {
+      return String(item.no_id || item.id || item.uuid || "")
+        .trim()
+        .toUpperCase();
+    }
+
+    function obtenirUuidLettre(item) {
+      return String(item.uuid || item.no_id || item.id || "")
+        .trim()
+        .toLowerCase();
+    }
+
     async function verifier() {
-      const noId = document.getElementById("no_id").value.trim().toUpperCase();
+      const noIdRaw = document.getElementById("no_id").value.trim();
+      const noId = noIdRaw.toUpperCase();
+      const uuidSaisi = noIdRaw.toLowerCase();
       const hash = document.getElementById("hash").value.trim().toLowerCase();
       const resultat = document.getElementById("resultat");
 
       resultat.replaceChildren();
 
-      if (!noId || !hash) {
-        resultat.textContent = "Veuillez saisir le No ID et le hash.";
+      if (!noIdRaw || !hash) {
+        resultat.textContent = "Veuillez saisir le No ID / UUID et le hash.";
         return;
       }
 
       resultat.textContent = "Vérification...";
 
       try {
-        const [membres, preuves] = await Promise.all([
+        const [membres, preuves, lettres] = await Promise.all([
           chargerFichier("Membres.json"),
-          chargerFichier("preuves.json")
+          chargerFichier("preuves.json"),
+          chargerFichier(FICHIER_LETTRES, true)
         ]);
 
-        const membre = membres.find(item =>
-          String(item.no_id || item.id || "").trim().toUpperCase() === noId
-        );
+        const membre = membres.find(item => obtenirIdentifiant(item) === noId);
 
         if (membre) {
           const hashEnregistre = String(
@@ -246,21 +264,53 @@
           return;
         }
 
-        const certificat = preuves.find(item =>
-          String(item.no_id || item.id || "").trim().toUpperCase() === noId
-        );
+        const certificat = preuves.find(item => obtenirIdentifiant(item) === noId);
 
-        if (!certificat) {
-          afficherErreur("Aucun membre ou certificat trouvé pour cet ID.");
+        if (certificat) {
+          const hashEnregistre = String(
+            certificat.hash_complet || certificat.hash || ""
+          ).trim().toLowerCase();
+
+          if (hashEnregistre !== hash) {
+            afficherErreur("Hash invalide.");
+            return;
+          }
+
+          resultat.replaceChildren();
+
+          const carte = document.createElement("div");
+          carte.className = "ok";
+
+          const titre = document.createElement("strong");
+          titre.textContent = "CERTIFICAT AUTHENTIQUE";
+          carte.appendChild(titre);
+
+          const details = document.createElement("p");
+          ajouterChamp(details, "Nom", certificat.nom);
+          ajouterChamp(
+            details,
+            "Formation",
+            certificat.formation || certificat.titre
+          );
+          ajouterChamp(details, "Date", certificat.date);
+          ajouterChamp(details, "No ID", certificat.no_id || certificat.id);
+          ajouterChamp(details, "Statut", certificat.statut);
+
+          carte.appendChild(details);
+          resultat.appendChild(carte);
           return;
         }
 
-        const hashEnregistre = String(
-          certificat.hash_complet || certificat.hash || ""
-        ).trim().toLowerCase();
+        const lettre = lettres.find(item => {
+          const itemUuid = obtenirUuidLettre(item);
+          const itemHash = String(item.hash_complet || item.hash || "")
+            .trim()
+            .toLowerCase();
+          return Boolean(itemUuid && itemHash && itemUuid === uuidSaisi && itemHash === hash);
+        });
 
-        if (hashEnregistre !== hash) {
-          afficherErreur("Hash invalide.");
+        if (!lettre) {
+          afficherErreur("Lettre non trouvée");
           return;
         }
 
@@ -270,26 +320,23 @@
         carte.className = "ok";
 
         const titre = document.createElement("strong");
-        titre.textContent = "CERTIFICAT AUTHENTIQUE";
+        titre.textContent = "Lettre authentique";
         carte.appendChild(titre);
 
         const details = document.createElement("p");
-        ajouterChamp(details, "Nom", certificat.nom);
-        ajouterChamp(
-          details,
-          "Formation",
-          certificat.formation || certificat.titre
-        );
-        ajouterChamp(details, "Date", certificat.date);
-        ajouterChamp(details, "No ID", certificat.no_id || certificat.id);
-        ajouterChamp(details, "Statut", certificat.statut);
+        ajouterChamp(details, "Entreprise", lettre.entreprise);
+        ajouterChamp(details, "Objet", lettre.objet);
+        ajouterChamp(details, "Date", lettre.date);
+        ajouterChamp(details, "Format", lettre.format);
+        ajouterChamp(details, "UUID", lettre.uuid || lettre.no_id || lettre.id);
+        ajouterChamp(details, "Exportée le", lettre.exporte_le);
 
         carte.appendChild(details);
         resultat.appendChild(carte);
       } catch (erreur) {
         afficherErreur(
-          "Impossible de charger Membres.json ou preuves.json. " +
-          "Vérifiez qu’ils sont publiés au même emplacement que cette page."
+          "Impossible de charger les fichiers de vérification. " +
+          "Vérifiez que Membres.json, preuves.json et le fichier des lettres sont publiés au même emplacement."
         );
         console.error(erreur);
       }
@@ -297,7 +344,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const parametres = new URLSearchParams(window.location.search);
-      const noId = parametres.get("no_id");
+      const noId = parametres.get("no_id") || parametres.get("uuid");
       const hash = parametres.get("hash");
 
       if (noId && hash) {
