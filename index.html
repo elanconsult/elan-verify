@@ -301,17 +301,19 @@
           return;
         }
 
-        // Ni membre ni certificat trouvé pour cet ID -> vérification des lettres (UUID + Hash)
-        const lettre = lettres.find(item => {
-          const itemUuid = obtenirUuidLettre(item);
-          const itemHash = String(item.hash_complet || item.hash || "")
-            .trim()
-            .toLowerCase();
-          return Boolean(itemUuid && itemHash && itemUuid === uuidSaisi && itemHash === hash);
-        });
+        const lettreParUuid = lettres.find(item => obtenirUuidLettre(item) === uuidSaisi);
 
-        if (!lettre) {
+        if (!lettreParUuid) {
           afficherErreur("Lettre non trouvée");
+          return;
+        }
+
+        const hashEnregistreLettre = String(
+          lettreParUuid.hash_complet || lettreParUuid.hash || ""
+        ).trim().toLowerCase();
+
+        if (!hashEnregistreLettre || hashEnregistreLettre !== hash) {
+          afficherErreur("Hash invalide.");
           return;
         }
 
@@ -325,12 +327,12 @@
         carte.appendChild(titre);
 
         const details = document.createElement("p");
-        ajouterChamp(details, "Entreprise", lettre.entreprise);
-        ajouterChamp(details, "Objet", lettre.objet);
-        ajouterChamp(details, "Date", lettre.date);
-        ajouterChamp(details, "Format", lettre.format);
-        ajouterChamp(details, "UUID", lettre.uuid || lettre.no_id || lettre.id);
-        ajouterChamp(details, "Exportée le", lettre.exporte_le);
+        ajouterChamp(details, "Entreprise", lettreParUuid.entreprise);
+        ajouterChamp(details, "Objet", lettreParUuid.objet);
+        ajouterChamp(details, "Date", lettreParUuid.date);
+        ajouterChamp(details, "Format", lettreParUuid.format);
+        ajouterChamp(details, "UUID", lettreParUuid.uuid || lettreParUuid.no_id || lettreParUuid.id);
+        ajouterChamp(details, "Exportée le", lettreParUuid.exporte_le);
 
         carte.appendChild(details);
         resultat.appendChild(carte);
