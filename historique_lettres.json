@@ -1,0 +1,36 @@
+[
+  {
+    "exporte_le": "2026-11-27 20:18:47",
+    "format": "PDF",
+    "fichier": "F:/Lettres/Lettre_ELAN_lettre.pdf",
+    "uuid": "a9e19b92-8634-4a8b-8346-fdfd86938292",
+    "hash": "b8cb31a0b28a3d8eb132256a6b89931a4b7d926397b77e5bce928cd55130b1b4",
+    "date": "2026-11-27",
+    "objet": "Invitation à une session de formation professionnelle",
+    "civilite": "Monsieur",
+    "fonction_dest": "",
+    "entreprise": "",
+    "ville": "Bujumbura",
+    "salutation": "Monsieur,",
+    "contenu": "Le Cabinet ELAN CONSULT a l’honneur de vous convier à une session de formation pratique organisée à Bujumbura, prévue du [Date début] au [Date fin] de [Heure début] à [Heure fin].\n\nCette formation couvrira les axes suivants :\n• Présentation du cadre méthodologique et des bonnes pratiques ;\n• Ateliers pratiques et études de cas appliqués ;\n• Évaluation des acquis et remise d’attestations de participation.\n\nNous vous serions reconnaissants de bien vouloir nous communiquer le nom et la fonction de votre ou de vos délégués avant le [Date limite].",
+    "nom_sign": "Dr Antoine Niyungeko",
+    "fonction_sign": "Directeur Général"
+  },
+  {
+    "exporte_le": "2026-11-27 20:07:53",
+    "format": "PDF",
+    "fichier": "F:/Lettres/Lettre_ELAN_GPSB.pdf",
+    "uuid": "5f46db5e-6ece-4c43-a4b3-56f1e56edd36",
+    "hash": "5e629b5755e31dc816caccfc3f8bcb0882436bdb8a352229c0861cc2869f9eb5",
+    "date": "2026-11-27",
+    "objet": "Offre de services d’accompagnement ",
+    "civilite": "Monsieur",
+    "fonction_dest": "Directeur Général",
+    "entreprise": "GPSB",
+    "ville": "Bujumbura",
+    "salutation": "Monsieur le Directeur Général,",
+    "contenu": "Suite à nos échanges, le Cabinet ELAN CONSULT a le plaisir de vous soumettre la présente offre de services adaptée aux besoins de votre institution.\n\nNos interventions portent notamment sur :\n• L’audit organisationnel, financier et fiscal ;\n• L’élaboration et le suivi du plan stratégique ;\n• Le renforcement des capacités et la formation du personnel ;\n• Le conseil et l’appui à la mise en place d’outils de gestion.\n\nNous restons à votre entière disposition pour convenir d’une séance de travail afin d’affiner les modalités pratiques de collaboration.",
+    "nom_sign": "Dr Antoine Niyungeko",
+    "fonction_sign": "Directeur Général"
+  }
+]
