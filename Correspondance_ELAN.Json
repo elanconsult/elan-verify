@@ -1,20 +1,5 @@
 [
   {
-    "exporte_le": "2026-12-11 13:18:02",
-    "format": "PDF",
-    "fichier": "F:/Lettres/Lettre_ELAN_lettre.pdf",
-    "uuid": "4ca1afc0-419f-4889-8a03-adeda885d72f",
-    "hash": "7c5dcf490bacdf9d0f728015f03bd3f3600f748c48ace57d745b35f5a5bf4938",
-    "lien_verif": "https://elanconsult.github.io/elan-verify/?no_id=4ca1afc0-419f-4889-8a03-adeda885d72f&hash=7c5dcf490bacdf9d0f728015f03bd3f3600f748c48ace57d745b35f5a5bf4938",
-    "date": "2026-12-11",
-    "objet": "Offre de services d’accompagnement et de conseil",
-    "civilite": "À la Direction Générale",
-    "fonction_dest": "",
-    "entreprise": "",
-    "ville": "Bujumbura",
-    "salutation": "Mesdames/Messieurs,",
-    "contenu": "Suite à nos échanges, le Cabinet ELAN CONSULT a le plaisir de vous soumettre la présente offre de services adaptée aux besoins de votre institution.\n\nNos interventions portent notamment sur :\n• L’audit organisationnel, financier et fiscal ;\n• L’élaboration et le suivi du plan stratégique ;\n• Le renforcement des capacités et la formation du personnel ;\n• Le conseil et l’appui à la mise en place d’outils de gestion.\n\nNous restons à votre entière disposition pour convenir d’une séance de travail afin d’affiner les modalités pratiques de collaboration.",
-    "nom_sign": "Dr Antoine Niyungeko",
-    "fonction_sign": "Directeur Général"
+    "hash": "7c5dcf490bacdf9d0f728015f03bd3f3600f748c48ace57d745b35f5a5bf4938"
   }
 ]
