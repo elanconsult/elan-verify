@@ -301,6 +301,7 @@
           return;
         }
 
+        // Ni membre ni certificat trouvé pour cet ID -> vérification des lettres (UUID + Hash)
         const lettre = lettres.find(item => {
           const itemUuid = obtenirUuidLettre(item);
           const itemHash = String(item.hash_complet || item.hash || "")
