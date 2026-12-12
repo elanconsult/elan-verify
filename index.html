@@ -31,13 +31,11 @@
     }
 
     .ok,
-    .bad,
-    .warn {
+    .bad {
       padding: 16px;
       border-radius: 10px;
       margin-top: 15px;
       text-align: left;
-      overflow-wrap: anywhere;
     }
 
     .ok {
@@ -48,11 +46,6 @@
     .bad {
       background: #ffe6e6;
       border: 2px solid red;
-    }
-
-    .warn {
-      background: #fff3cd;
-      border: 2px solid #ffc107;
     }
 
     .cabinet {
@@ -119,8 +112,8 @@
     ✅ 100% Vérifié &nbsp; | &nbsp; 🔒 Sécurisé &nbsp; | &nbsp; ⚡ Rapide en 2 sec
   </div>
 
-  <input id="no_id" placeholder="No ID (membre, certificat ou lettre)" autocomplete="off">
-  <input id="hash" placeholder="Hash" autocomplete="off">
+  <input id="no_id" placeholder="No ID ou Emetteur" autocomplete="off">
+  <input id="hash" placeholder="Hash ou Date lettre (AAAA-MM-JJ)" autocomplete="off">
   <button type="button" onclick="verifier()">Vérifier</button>
 
   <div id="resultat" aria-live="polite"></div>
@@ -163,8 +156,7 @@
       return normaliser(await reponse.json());
     }
 
-    // LETTRES : le registre est un objet { "lettres": { "<uuid>": {...} } }.
-    // On garde l'UUID (la clé) dans chaque entrée et l'émetteur global.
+    // QUE POUR LETTRES : charge le registre lettres et garde l'emetteur global
     async function chargerLettres() {
       const reponse = await fetch(`${FICHIER_LETTRES}?v=${Date.now()}`, { cache: "no-store" });
       if (!reponse.ok) return [];
@@ -172,7 +164,7 @@
       const emetteurGlobal = data.emetteur || "";
       let liste = [];
       if (data.lettres && typeof data.lettres === "object" && !Array.isArray(data.lettres)) {
-        liste = Object.entries(data.lettres).map(([uuid, l]) => ({ ...l, uuid: l.uuid || uuid }));
+        liste = Object.values(data.lettres);
       } else {
         liste = normaliser(data);
       }
@@ -218,8 +210,8 @@
 
       resultat.replaceChildren();
 
-      if (!hash) {
-        resultat.textContent = "Veuillez saisir le hash.";
+      if (!noIdRaw || !hash) {
+        resultat.textContent = "Veuillez saisir les 2 cases.";
         return;
       }
 
@@ -232,7 +224,7 @@
           chargerLettres()
         ]);
 
-        // ===== MEMBRES (inchangé) =====
+        // ===== MEMBRES (inchangé - je ne touche pas) =====
         const membre = noId ? membres.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (membre) {
@@ -281,7 +273,7 @@
           return;
         }
 
-        // ===== CERTIFICATS (inchangé) =====
+        // ===== CERTIFICATS (inchangé - je ne touche pas) =====
         const certificat = noId ? preuves.find(item => obtenirIdentifiant(item) === noId) : null;
 
         if (certificat) {
@@ -319,59 +311,28 @@
           return;
         }
 
-        // ===== LETTRES : on cherche le hash dans le registre =====
-        // Le hash est déjà lié à l'UUID de la lettre : s'il existe, la lettre existe.
-        const hashLettre = (hash.match(/[0-9a-f]{64}/) || [""])[0];
-        let lettre = null;
-        let ancienneVersion = false;
+        // ===== LETTRES SEULEMENT : Emetteur + Date_lettre =====
+        const emetteurSaisi = noIdRaw.trim().toLowerCase();
+        const dateSaisie = document.getElementById("hash").value.trim();
 
-        if (hashLettre) {
-          lettre = lettres.find(
-            l => String(l.hash || l.hash_complet || "").trim().toLowerCase() === hashLettre
-          );
-          if (!lettre) {
-            lettre = lettres.find(
-              l => (l.anciens_hash || []).some(h => String(h).trim().toLowerCase() === hashLettre)
-            );
-            ancienneVersion = !!lettre;
-          }
-        }
+        const lettre = lettres.find(item => {
+          const em = String(item.emetteur || "").trim().toLowerCase();
+          const dt = String(item.date_lettre || item.date || "").trim();
+          return em === emetteurSaisi && dt === dateSaisie;
+        });
 
         if (!lettre) {
-          afficherErreur(
-            "Lettre introuvable : ce hash n’existe pas dans le registre du Cabinet ELAN CONSULT. " +
-            "La lettre n’est pas authentique ou a été modifiée."
-          );
+          afficherErreur("Lettre non trouvée - Vérifiez Emetteur et Date lettre.");
           return;
         }
-
-        const uuidLettre = String(lettre.uuid || lettre.id || "").trim().toLowerCase();
-        if (noIdRaw && uuidLettre && noIdRaw.toLowerCase() !== uuidLettre) {
-          afficherErreur(
-            "Référence non concordante : le hash existe, mais il ne correspond pas au No ID indiqué. " +
-            "Ne considérez pas cette lettre comme authentique."
-          );
-          return;
-        }
-
-        const statutLettre = String(lettre.statut || "").trim().toLowerCase();
-        const annulee = statutLettre === "annulee" || statutLettre === "annulée";
 
         resultat.replaceChildren();
 
         const carte = document.createElement("div");
-        const titre = document.createElement("strong");
+        carte.className = "ok";
 
-        if (annulee) {
-          carte.className = "bad";
-          titre.textContent = "LETTRE ANNULÉE - ELAN CONSULT";
-        } else if (ancienneVersion) {
-          carte.className = "warn";
-          titre.textContent = "VERSION REMPLACÉE - ELAN CONSULT (la lettre a été corrigée depuis)";
-        } else {
-          carte.className = "ok";
-          titre.textContent = "LETTRE AUTHENTIQUE - ELAN CONSULT";
-        }
+        const titre = document.createElement("strong");
+        titre.textContent = "LETTRE AUTHENTIQUE - ELAN CONSULT";
         carte.appendChild(titre);
 
         const details = document.createElement("p");
@@ -380,26 +341,36 @@
         ajouterChamp(details, "Objet", lettre.objet);
         ajouterChamp(details, "Destinataire", lettre.destinataire);
         ajouterChamp(details, "Signataire", lettre.signataire);
-        ajouterChamp(details, "Emise le", lettre.emise_le);
-        ajouterChamp(details, "No ID", lettre.uuid || lettre.id);
-        ajouterChamp(details, "Hash", hashLettre);
+        ajouterChamp(details, "Statut", lettre.statut);
+        ajouterChamp(details, "UUID", lettre.id || lettre.uuid);
+        ajouterChamp(details, "Hash", lettre.hash || lettre.hash_complet);
+        ajouterChamp(details, "Nos services", lettre.services);
 
         carte.appendChild(details);
         resultat.appendChild(carte);
       } catch (erreur) {
         afficherErreur(
           "Impossible de charger les fichiers de vérification. " +
-          "Vérifiez que Membres.json, preuves.json et registre_verification.json sont publiés au même emplacement."
+          "Vérifiez que Membres.json, preuves.json et le fichier des lettres sont publiés au même emplacement."
         );
         console.error(erreur);
       }
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      // QR code d'une lettre : ?no_id=<uuid>&hash=<hash>  (le hash se remplit tout seul)
       const parametres = new URLSearchParams(window.location.search);
       const noId = parametres.get("no_id") || parametres.get("uuid");
       const hash = parametres.get("hash");
+      // QUE POUR LETTRES : QR lettres = ?emetteur=...&date_lettre=...
+      const emetteurQR = parametres.get("emetteur");
+      const dateQR = parametres.get("date_lettre") || parametres.get("date");
+
+      if (emetteurQR && dateQR) {
+        document.getElementById("no_id").value = emetteurQR;
+        document.getElementById("hash").value = dateQR;
+        verifier();
+        return;
+      }
 
       if (hash) {
         document.getElementById("no_id").value = noId || "";
