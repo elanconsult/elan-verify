@@ -362,9 +362,7 @@
           fiche.appendChild(entete);
           const infos = document.createElement("p");
           ajouterChamp(infos, "Date lettre", parUuid.date_lettre);
-          ajouterChamp(infos, "Objet", parUuid.objet);
-          ajouterChamp(infos, "Destinataire", parUuid.destinataire);
-          ajouterChamp(infos, "Signataire", parUuid.signataire);
+          ajouterChamp(infos, "N°/Réf", parUuid.reference);
           ajouterChamp(infos, "Statut", parUuid.statut);
           ajouterChamp(infos, "UUID", parUuid.uuid);
           fiche.appendChild(infos);
@@ -399,9 +397,7 @@
         const details = document.createElement("p");
         ajouterChamp(details, "Emetteur", lettre.emetteur);
         ajouterChamp(details, "Date lettre", lettre.date_lettre || lettre.date);
-        ajouterChamp(details, "Objet", lettre.objet);
-        ajouterChamp(details, "Destinataire", lettre.destinataire);
-        ajouterChamp(details, "Signataire", lettre.signataire);
+        ajouterChamp(details, "N°/Réf", lettre.reference);
         ajouterChamp(details, "Statut", lettre.statut);
         ajouterChamp(details, "UUID", lettre.id || lettre.uuid);
         ajouterChamp(details, "Hash", lettre.hash || lettre.hash_complet);
