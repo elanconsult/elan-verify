@@ -1,7 +1,7 @@
 {
   "emetteur": "Cabinet ELAN CONSULT",
   "version": 1,
-  "mis_a_jour": "2026-12-13 11:56:52",
+  "mis_a_jour": "2026-12-13 12:15:07",
   "lettres": {
     "4ca1afc0-419f-4889-8a03-adeda885d72f": {
       "reference": "",
@@ -108,8 +108,11 @@
     "ea7a5634-5375-4b8d-8ccb-bddd29fed66e": {
       "reference": "010/EC/DG/2026",
       "date_lettre": "2026-12-13",
-      "hash": "5f190bdd015dcd508173b33abec758362f429249ef588e20b6db7ba721f25c2c",
-      "statut": "valide"
+      "hash": "0eaf832e32901c5f0745b99debb93e8c3c2af67bb38a54c5e3bd51d9efee99e9",
+      "statut": "valide",
+      "anciens_hash": [
+        "5f190bdd015dcd508173b33abec758362f429249ef588e20b6db7ba721f25c2c"
+      ]
     }
   }
 }
